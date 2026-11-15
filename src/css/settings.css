@@ -3,12 +3,12 @@ html {
 }
 
 .content {
-    margin: 0.5em;
+    margin: 0.5em auto 0.5em;
 }
 
 .loading-overlay-content {
     position: fixed;
-    margin: 0.5em;
+    margin: 0.5em auto 0.5em;
 }
 
 .icon-uploader {
