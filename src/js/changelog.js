@@ -12,6 +12,25 @@ async function handleSecretSettingsVisibility() {
 
     if (secretSettingsVisible === true) {
         Array.from(secretItems).forEach(element => {
+            if (element instanceof HTMLUListElement && element.childElementCount > 1) {
+                Array.from(element.children).forEach(element => {
+                    if (element instanceof HTMLLIElement) {
+                        const secretBadge = document.createElement("span")
+                        const textNode = document.createTextNode(" ")
+                        secretBadge.classList.add("badge", "rounded-pill", "theme-warning")
+                        secretBadge.innerHTML = "Secret!"
+                        element.insertBefore(textNode, element.firstChild)
+                        element.insertBefore(secretBadge, element.firstChild)
+                    }
+                })
+            } else {
+                const secretBadge = document.createElement("span")
+                const textNode = document.createTextNode(" ")
+                secretBadge.classList.add("badge", "rounded-pill", "theme-warning")
+                secretBadge.innerHTML = "Secret!"
+                element.insertBefore(textNode, element.firstChild)
+                element.insertBefore(secretBadge, element.firstChild)
+            }
             element.hidden = false
         })
     }
