@@ -167,7 +167,7 @@ export const backgroundList = {
     missingTexture: {
         name: "missing-texture",
         type: "image",
-        description: "Looks like you forgot to install Counter-Strike: Source. I know that it <a href=\"https://store.steampowered.com/news/app/4000/view/521971443730220876?l=english#:~:text=The%20biggest,content,-%2E\">isn't necessary anymore</a> but I really don't care. Also, does anyone else at this school still play Garry's Mod?",
+        description: "Looks like you <a href=\"https://developer.valvesoftware.com/wiki/Missing_content\" target=\"_blank\">forgot to install</a> Counter-Strike: Source. I know that it <a href=\"https://store.steampowered.com/news/app/4000/view/521971443730220876?l=english#:~:text=The%20biggest,content,-%2E\" target=\"_blank\">isn't necessary anymore</a> but I really don't care. Also, does anyone else at this school still play Garry's Mod?",
         file: chrome.runtime.getURL("/img/backgrounds/missing_texture.webp")
     }
 }

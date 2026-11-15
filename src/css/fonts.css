@@ -142,7 +142,7 @@
     --bs-body-font-family: "Comic Relief", sans-serif;
 }
 
-.font-comic-relief#font-preview span {
+.font-comic-relief .font-preview-inner {
     display: block;
     width: 1px;
     height: 1px;
@@ -154,7 +154,7 @@
     border: 0;
 }
 
-.font-comic-relief#font-preview::after {
+.font-comic-relief > span::after {
     content: "For legal reasons I can't include the real Comic Sans font"
 }
 
@@ -173,7 +173,7 @@
     --bs-body-font-family: Inter, sans-serif;
 }
 
-.font-inter#font-preview span {
+.font-inter .font-preview-inner {
     display: block;
     width: 1px;
     height: 1px;
@@ -185,7 +185,7 @@
     border: 0;
 }
 
-.font-inter#font-preview::after {
+.font-inter > span::after {
     content: "✨ This is an AI approved font ✨"
 }
 
@@ -244,7 +244,7 @@
     --bs-body-font-family: "Space Grotesk", sans-serif;
 }
 
-.font-space-grotesk#font-preview span {
+.font-space-grotesk .font-preview-inner {
     display: block;
     width: 1px;
     height: 1px;
@@ -256,7 +256,7 @@
     border: 0;
 }
 
-.font-space-grotesk#font-preview::after {
+.font-space-grotesk > span::after {
     content: "✨ This is an AI approved font ✨"
 }
 
@@ -265,7 +265,7 @@
     --bs-body-font-family: "Ubuntu", sans-serif;
 }
 
-.font-ubuntu#font-preview span {
+.font-ubuntu .font-preview-inner {
     display: block;
     width: 1px;
     height: 1px;
@@ -277,6 +277,6 @@
     border: 0;
 }
 
-.font-ubuntu#font-preview::after {
+.font-ubuntu > span::after {
     content: "I hate snap packages"
 }
