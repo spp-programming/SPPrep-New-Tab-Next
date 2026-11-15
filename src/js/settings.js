@@ -614,9 +614,11 @@ async function saveCloudSettings() {
                 name = settingsCustomLink1NameInput.value.trim()
             }
             url = settingsCustomLink1URLInput.value
-            await chrome.storage.sync.set({ settings_customLink1Name: name })
-            await chrome.storage.sync.set({ settings_customLink1URL: url })
-            await chrome.storage.sync.set({ settings_customLink1Enabled: true })
+            await chrome.storage.sync.set({
+                settings_customLink1Name: name,
+                settings_customLink1URL: url,
+                settings_customLink1Enabled: true
+            })
         } else {
             await chrome.storage.sync.set({ settings_customLink1Enabled: false })
         }
@@ -627,9 +629,11 @@ async function saveCloudSettings() {
                 name = settingsCustomLink2NameInput.value.trim()
             }
             url = settingsCustomLink2URLInput.value
-            await chrome.storage.sync.set({ settings_customLink2Name: name })
-            await chrome.storage.sync.set({ settings_customLink2URL: url })
-            await chrome.storage.sync.set({ settings_customLink2Enabled: true })
+            await chrome.storage.sync.set({
+                settings_customLink2Name: name,
+                settings_customLink2URL: url,
+                settings_customLink2Enabled: true
+            })
         } else {
             await chrome.storage.sync.set({ settings_customLink2Enabled: false })
         }
@@ -640,9 +644,11 @@ async function saveCloudSettings() {
                 name = settingsCustomLink3NameInput.value.trim()
             }
             url = settingsCustomLink3URLInput.value
-            await chrome.storage.sync.set({ settings_customLink3Name: name })
-            await chrome.storage.sync.set({ settings_customLink3URL: url })
-            await chrome.storage.sync.set({ settings_customLink3Enabled: true })
+            await chrome.storage.sync.set({
+                settings_customLink3Name: name,
+                settings_customLink3URL: url,
+                settings_customLink3Enabled: true
+            })
         } else {
             await chrome.storage.sync.set({ settings_customLink3Enabled: false })
         }
@@ -669,16 +675,18 @@ async function saveCloudSettings() {
         if (settingsEnableCustomLinksSwitch.checked === true) {
             await chrome.storage.sync.set({ settings_enableCustomLinksSelection: settingsEnableCustomLinksSwitch.checked })
         } else {
-            await chrome.storage.sync.remove(["settings_enableCustomLinksSelection"])
-            await chrome.storage.sync.remove(["settings_customLink1Name"])
-            await chrome.storage.sync.remove(["settings_customLink1URL"])
-            await chrome.storage.sync.remove(["settings_customLink1Enabled"])
-            await chrome.storage.sync.remove(["settings_customLink2Name"])
-            await chrome.storage.sync.remove(["settings_customLink2URL"])
-            await chrome.storage.sync.remove(["settings_customLink2Enabled"])
-            await chrome.storage.sync.remove(["settings_customLink3Name"])
-            await chrome.storage.sync.remove(["settings_customLink3URL"])
-            await chrome.storage.sync.remove(["settings_customLink3Enabled"])
+            await chrome.storage.sync.remove([
+                "settings_enableCustomLinksSelection",
+                "settings_customLink1Name",
+                "settings_customLink1URL",
+                "settings_customLink1Enabled",
+                "settings_customLink2Name",
+                "settings_customLink2URL",
+                "settings_customLink2Enabled",
+                "settings_customLink3Name",
+                "settings_customLink3URL",
+                "settings_customLink3Enabled"
+            ])
         }
         if (settingsClockModeRadio12hour.checked === true) {
             await chrome.storage.sync.set({ settings_clockModeSelection: "12hour" })
@@ -759,10 +767,12 @@ async function saveSettings() {
                 name = settingsCustomLink1NameInput.value.trim()
             }
             url = settingsCustomLink1URLInput.value
-            await chrome.storage.local.set({ settings_customLink1IconURL: iconURL })
-            await chrome.storage.local.set({ settings_customLink1Name: name })
-            await chrome.storage.local.set({ settings_customLink1URL: url })
-            await chrome.storage.local.set({ settings_customLink1Enabled: true })
+            await chrome.storage.local.set({
+                settings_customLink1IconURL: iconURL,
+                settings_customLink1Name: name,
+                settings_customLink1URL: url,
+                settings_customLink1Enabled: true
+            })
         } else {
             await chrome.storage.local.set({ settings_customLink1Enabled: false })
         }
@@ -775,10 +785,12 @@ async function saveSettings() {
                 name = settingsCustomLink2NameInput.value.trim()
             }
             url = settingsCustomLink2URLInput.value
-            await chrome.storage.local.set({ settings_customLink2IconURL: iconURL })
-            await chrome.storage.local.set({ settings_customLink2Name: name })
-            await chrome.storage.local.set({ settings_customLink2URL: url })
-            await chrome.storage.local.set({ settings_customLink2Enabled: true })
+            await chrome.storage.local.set({
+                settings_customLink2IconURL: iconURL,
+                settings_customLink2Name: name,
+                settings_customLink2URL: url,
+                settings_customLink2Enabled: true
+            })
         } else {
             await chrome.storage.local.set({ settings_customLink2Enabled: false })
         }
@@ -791,10 +803,12 @@ async function saveSettings() {
                 name = settingsCustomLink3NameInput.value.trim()
             }
             url = settingsCustomLink3URLInput.value
-            await chrome.storage.local.set({ settings_customLink3IconURL: iconURL })
-            await chrome.storage.local.set({ settings_customLink3Name: name })
-            await chrome.storage.local.set({ settings_customLink3URL: url })
-            await chrome.storage.local.set({ settings_customLink3Enabled: true })
+            await chrome.storage.local.set({
+                settings_customLink3IconURL: iconURL,
+                settings_customLink3Name: name,
+                settings_customLink3URL: url,
+                settings_customLink3Enabled: true
+            })
         } else {
             await chrome.storage.local.set({ settings_customLink3Enabled: false })
         }
@@ -821,19 +835,21 @@ async function saveSettings() {
         if (settingsEnableCustomLinksSwitch.checked === true) {
             await chrome.storage.local.set({ settings_enableCustomLinksSelection: settingsEnableCustomLinksSwitch.checked })
         } else {
-            await chrome.storage.local.remove(["settings_enableCustomLinksSelection"])
-            await chrome.storage.local.remove(["settings_customLink1IconURL"])
-            await chrome.storage.local.remove(["settings_customLink1Name"])
-            await chrome.storage.local.remove(["settings_customLink1URL"])
-            await chrome.storage.local.remove(["settings_customLink1Enabled"])
-            await chrome.storage.local.remove(["settings_customLink2IconURL"])
-            await chrome.storage.local.remove(["settings_customLink2Name"])
-            await chrome.storage.local.remove(["settings_customLink2URL"])
-            await chrome.storage.local.remove(["settings_customLink2Enabled"])
-            await chrome.storage.local.remove(["settings_customLink3IconURL"])
-            await chrome.storage.local.remove(["settings_customLink3Name"])
-            await chrome.storage.local.remove(["settings_customLink3URL"])
-            await chrome.storage.local.remove(["settings_customLink3Enabled"])
+            await chrome.storage.local.remove([
+                "settings_enableCustomLinksSelection",
+                "settings_customLink1IconURL",
+                "settings_customLink1Name",
+                "settings_customLink1URL",
+                "settings_customLink1Enabled",
+                "settings_customLink2IconURL",
+                "settings_customLink2Name",
+                "settings_customLink2URL",
+                "settings_customLink2Enabled",
+                "settings_customLink3IconURL",
+                "settings_customLink3Name",
+                "settings_customLink3URL",
+                "settings_customLink3Enabled"
+            ])
         }
         if (settingsClockModeRadio12hour.checked === true) {
             await chrome.storage.local.set({ settings_clockModeSelection: "12hour" })

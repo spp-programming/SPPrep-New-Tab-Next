@@ -228,20 +228,24 @@ async function saveCloudSecretSettings() {
         secretSettingsSaveCloudButton.disabled = true
         secretSettingsSaveButton.disabled = true
         if (secretSettingsDisableSwitch.checked) {
-            await chrome.storage.sync.remove(["secretSettings_backgroundSelection"])
-            await chrome.storage.sync.remove(["secretSettings_fontSelection"])
-            await chrome.storage.sync.remove(["secretSettings_gradientSelection"])
-            await chrome.storage.sync.remove(["secretSettings_gradientDisabled"])
-            await chrome.storage.sync.remove(["secretSettingsVisible"])
+            await chrome.storage.sync.remove([
+                "secretSettings_backgroundSelection",
+                "secretSettings_fontSelection",
+                "secretSettings_gradientSelection",
+                "secretSettings_gradientDisabled",
+                "secretSettingsVisible"
+            ])
         } else {
             if (secretSettingsBackgroundSelection.value === "custom") {
                 await chrome.storage.sync.remove(["secretSettings_backgroundSelection"])
             } else {
                 await chrome.storage.sync.set({ secretSettings_backgroundSelection: secretSettingsBackgroundSelection.value })
             }
-            await chrome.storage.sync.set({ secretSettings_fontSelection: secretSettingsFontSelection.value })
-            await chrome.storage.sync.set({ secretSettings_gradientSelection: secretSettingsGradientSelection.value })
-            await chrome.storage.sync.set({ secretSettings_gradientDisabled: secretSettingsGradientDisableSwitch.checked })
+            await chrome.storage.sync.set({
+                secretSettings_fontSelection: secretSettingsFontSelection.value,
+                secretSettings_gradientSelection: secretSettingsGradientSelection.value,
+                secretSettings_gradientDisabled: secretSettingsGradientDisableSwitch.checked
+            })
         }
         secretSettingsDisableSwitch.disabled = false
         secretSettingsFontSelection.disabled = false
@@ -276,29 +280,37 @@ async function saveSecretSettings() {
         secretSettingsSaveButton.disabled = true
         secretSettingsSaveButton.innerHTML = "<span class=\"spinner-border spinner-border-sm\" aria-hidden=\"true\"></span> <span role=\"status\">Saving...</span>"
         if (secretSettingsDisableSwitch.checked) {
-            await chrome.storage.local.remove(["secretSettings_customBackground"])
-            await chrome.storage.local.remove(["secretSettings_customBackgroundVideoPosition"])
-            await chrome.storage.local.remove(["secretSettings_backgroundSelection"])
-            await chrome.storage.local.remove(["secretSettings_fontSelection"])
-            await chrome.storage.local.remove(["secretSettings_gradientSelection"])
-            await chrome.storage.local.remove(["secretSettings_gradientDisabled"])
-            await chrome.storage.local.remove(["secretSettingsVisible"])
+            await chrome.storage.local.remove([
+                "secretSettings_customBackground",
+                "secretSettings_customBackgroundVideoPosition",
+                "secretSettings_backgroundSelection",
+                "secretSettings_fontSelection",
+                "secretSettings_gradientSelection",
+                "secretSettings_gradientDisabled",
+                "secretSettingsVisible",
+            ])
         } else {
             if (uploadedCustomBackground === undefined && storedCustomBackground === undefined) {
-                await chrome.storage.local.remove(["secretSettings_customBackground"])
-                await chrome.storage.local.remove(["secretSettings_customBackgroundVideoPosition"])
+                await chrome.storage.local.remove([
+                    "secretSettings_customBackground",
+                    "secretSettings_customBackgroundVideoPosition",
+                ])
             } else {
                 await chrome.storage.local.set({ secretSettings_customBackground: uploadedCustomBackground })
                 await chrome.storage.local.remove(["secretSettings_customBackgroundVideoPosition"])
             }
             if (secretSettingsBackgroundSelection.value !== "custom") {
-                await chrome.storage.local.remove(["secretSettings_customBackground"])
-                await chrome.storage.local.remove(["secretSettings_customBackgroundVideoPosition"])
+                await chrome.storage.local.remove([
+                    "secretSettings_customBackground",
+                    "secretSettings_customBackgroundVideoPosition",
+                ])
             }
-            await chrome.storage.local.set({ secretSettings_backgroundSelection: secretSettingsBackgroundSelection.value })
-            await chrome.storage.local.set({ secretSettings_fontSelection: secretSettingsFontSelection.value })
-            await chrome.storage.local.set({ secretSettings_gradientSelection: secretSettingsGradientSelection.value })
-            await chrome.storage.local.set({ secretSettings_gradientDisabled: secretSettingsGradientDisableSwitch.checked })
+            await chrome.storage.local.set({
+                secretSettings_backgroundSelection: secretSettingsBackgroundSelection.value,
+                secretSettings_fontSelection: secretSettingsFontSelection.value,
+                secretSettings_gradientSelection: secretSettingsGradientSelection.value,
+                secretSettings_gradientDisabled: secretSettingsGradientDisableSwitch.checked
+            })
         }
         aboutToReload = true
         chrome.runtime.reload()
