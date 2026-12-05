@@ -58,3 +58,7 @@
 .bg-bell-schedule-card > table > tbody > tr > td {
     background-color: var(--bell-schedule-card);
 }
+
+#bottom-navbar.navbar-translucent {
+    --bs-navbar-bg: var(--bs-bg-1);
+}

@@ -63,7 +63,7 @@
                     <ul class="nav navbar-nav ms-auto">
                         <li class="nav-item" id="unsaved-changes-indicator" hidden>
                             <div style="padding-top: 0.4rem; padding-bottom: 0.5rem; padding-right: 0.5rem;">
-                                <span class="badge rounded-pill theme-warning" data-bs-toggle="tooltip" title="Don't forget to save your changes by pressing the Save button at the bottom of the page."><i class="bi bi-circle" aria-hidden="true"></i> Unsaved changes!</span>
+                                <span class="badge rounded-pill theme-warning" data-bs-toggle="tooltip" title="Don't forget to save your changes by pressing the Save changes button at the bottom of the page."><i class="bi bi-circle" aria-hidden="true"></i> Unsaved changes!</span>
                             </div>
                         </li>
                         <li class="nav-item">
@@ -87,7 +87,7 @@
         <div class="alert theme-warning" role="alert">
             <span>
                 <h3>Remember</h3>
-                <span>Don't forget to save your changes by pressing the <i class="bi bi-floppy" aria-hidden="true"></i> Save button at the bottom of the page. If you don't want to save them, you can navigate away from this page or close this tab.</span>
+                <span>Don't forget to save your changes by pressing the <i class="bi bi-floppy" aria-hidden="true"></i> <strong>Save changes</strong> button at the bottom of the page. If you don't want to save them, you can navigate away from this page or close this tab.</span>
             </span>
         </div>
         <hr>
@@ -302,13 +302,12 @@
         <br>
         <small class="form-text mt-2"><strong>Custom icons won't be saved to the cloud.</strong> Chrome/Firefox sync needs to be on for cloud settings to work.</small>
         <div id="save-cloud-alert-wrapper"></div>
-        <hr>
-        <div class="mb-3">
-            <button class="btn-solid theme-primary" id="save-button"><i class="bi bi-floppy" aria-hidden="true"></i> <span>Save</span></button>
-            <br>
-            <small class="form-text mt-2" id="save-button-help">The extension will be reloaded once you save. Any other new tabs that are open will load into Chrome's default one, you can close them or press back when they are focused to get back to SPP New Tab.</small>
-        </div>
     </div>
+    <nav class="navbar navbar-translucent fg-2 sticky-bottom" id="bottom-navbar">
+        <div class="2xl:container">
+            <button class="btn-solid theme-primary ms-auto" id="save-button"><i class="bi bi-floppy" aria-hidden="true"></i> <span>Save changes</span></button>
+        </div>
+    </nav>
     <script type="module" src="./js/settings.js"></script>
 </body>
 </html>

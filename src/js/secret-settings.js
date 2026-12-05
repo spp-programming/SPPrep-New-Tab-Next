@@ -18,7 +18,7 @@ let storedCustomBackground
 let uploadedCustomBackground
 
 secretSettingsDisableSwitch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     secretSettingsWhenEnabled.hidden = false
     if (secretSettingsDisableSwitch.checked) {
         secretSettingsWhenEnabled.hidden = true
@@ -26,28 +26,28 @@ secretSettingsDisableSwitch.addEventListener("change", () => {
 })
 
 secretSettingsGradientSelection.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 secretSettingsGradientSelectionReset.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     secretSettingsGradientSelection.value = "#9b042a"
 })
 
 secretSettingsGradientDisableSwitch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     handleGradientColorDisablement()
 })
 
 secretSettingsBackgroundSelection.addEventListener("change", async () => {
     secretSettingsStaticBackgroundPreview.hidden = false
     secretSettingsBackgroundPreviewNotes.hidden = false
-    handleBeforeUnload()
+    enableBeforeUnload()
     await updateBackgroundPreview()
 })
 
 secretSettingsFontSelection.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     updateFontPreview()
 })
 
@@ -90,7 +90,7 @@ async function handleSecretSettingsVisibility() {
 secretSettingsCustomBackgroundUploader.addEventListener("change", handleCustomBackgroundUploaderChange)
 
 async function handleCustomBackgroundUploaderChange() {
-    handleBeforeUnload()
+    enableBeforeUnload()
     secretSettingsBackgroundSelection.disabled = true
     secretSettingsCustomBackgroundUploader.disabled = true
     secretSettingsSaveButton.disabled = true
@@ -173,7 +173,7 @@ async function loadCloudSecretSettings() {
             secretSettingsGradientDisableSwitch.checked = true
         }
         handleGradientColorDisablement()
-        handleBeforeUnload()
+        enableBeforeUnload()
         secretSettingsSaveCloudAlertWrapper.innerHTML = `<div class="alert theme-success" role="alert"><div><i class="bi bi-check-lg" aria-hidden="true"></i> <span><strong>Loaded from the cloud!</strong> Please inspect your loaded settings before saving them locally. You can press the <i class="bi bi-floppy" aria-hidden="true"></i> Save button below this message to do that.</span></div><button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button></div>`
     } catch (error) {
         console.error(error)
@@ -278,6 +278,7 @@ async function saveSecretSettings() {
         secretSettingsGradientSelection.disabled = true
         secretSettingsGradientDisableSwitch.disabled = true
         secretSettingsSaveButton.disabled = true
+        const secretSettingsSaveButtonOriginalHTML = secretSettingsSaveButton.innerHTML
         secretSettingsSaveButton.innerHTML = "<span class=\"spinner-border spinner-border-sm\" aria-hidden=\"true\"></span> <span role=\"status\">Saving...</span>"
         if (secretSettingsDisableSwitch.checked) {
             await chrome.storage.local.remove([
@@ -312,8 +313,17 @@ async function saveSecretSettings() {
                 secretSettings_gradientDisabled: secretSettingsGradientDisableSwitch.checked
             })
         }
-        aboutToReload = true
-        chrome.runtime.reload()
+        secretSettingsDisableSwitch.disabled = false
+        secretSettingsFontSelection.disabled = false
+        secretSettingsBackgroundSelection.disabled = false
+        secretSettingsCustomBackgroundUploader.disabled = false
+        secretSettingsGradientSelection.disabled = false
+        secretSettingsGradientDisableSwitch.disabled = false
+        handleGradientColorDisablement()
+        secretSettingsSaveButton.innerHTML = secretSettingsSaveButtonOriginalHTML
+        secretSettingsSaveButton.disabled = false
+        disableBeforeUnload()
+        alert("Your changes have been saved successfully. However, you will need to reload any existing New Tabs to see them.")
     } catch (error) {
         console.error(error)
         alert(`Oops, something went wrong while saving secret settings. This is not supposed to be happening! If you can reproduce this issue, report it here: https://github.com/spp-programming/SPPrep-New-Tab-Next/issues\n\n${error}`)
@@ -396,17 +406,30 @@ function updateFontPreview() {
     }
 }
 
-function handleBeforeUnload() {
+function enableBeforeUnload() {
     if (changesWereMade === false) {
         changesWereMade = true
         secretSettingsUnsavedChangesIndicator.hidden = false
-        window.addEventListener("beforeunload", (event) => {
-            if (aboutToReload === true) {
-                return
-            }
-            event.preventDefault()
-        })
+        window.addEventListener("beforeunload", beforeUnloadHandler)
     }
+}
+
+function disableBeforeUnload() {
+    if (changesWereMade === true) {
+        window.removeEventListener("beforeunload", beforeUnloadHandler)
+        changesWereMade = false
+        secretSettingsUnsavedChangesIndicator.hidden = true
+    }
+}
+
+/**
+ * @param {BeforeUnloadEvent} event 
+ */
+function beforeUnloadHandler(event) {
+    if (aboutToReload === true) {
+        return
+    }
+    event.preventDefault()
 }
 
 function handleGradientColorDisablement() {

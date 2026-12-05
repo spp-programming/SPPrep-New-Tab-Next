@@ -14,7 +14,7 @@ let aboutToReload = false
 // URL validation function stolen from https://stackoverflow.com/a/43467144
 /**
  * 
- * @param {(string | URL)} urlToCheck 
+ * @param {(string | URL)} urlToCheck URL to be checked
  * @returns {boolean} Returns `true` if `urlToCheck` is a valid URL, otherwise `false`.
  */
 function isValidURL(urlToCheck) {
@@ -87,23 +87,23 @@ function disableCustomLink3CardContent() {
     settingsCustomLink3URLInputAlertWrapper.innerHTML = ""
 }
 settingsEnableSplitLayoutSwitch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsNewBellScheduleButtonSwitch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsHideSchoolCalendarSwitch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsHideClubHubSwitch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsCustomLink1Switch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     disableCustomLink1CardContent()
     if (settingsCustomLink1Switch.checked) {
         enableCustomLink1CardContent()
@@ -111,7 +111,7 @@ settingsCustomLink1Switch.addEventListener("change", () => {
 })
 
 settingsCustomLink2Switch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     disableCustomLink2CardContent()
     if (settingsCustomLink2Switch.checked) {
         enableCustomLink2CardContent()
@@ -119,7 +119,7 @@ settingsCustomLink2Switch.addEventListener("change", () => {
 })
 
 settingsCustomLink3Switch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     disableCustomLink3CardContent()
     if (settingsCustomLink3Switch.checked) {
         enableCustomLink3CardContent()
@@ -127,7 +127,7 @@ settingsCustomLink3Switch.addEventListener("change", () => {
 })
 
 settingsEnableCustomLinksSwitch.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     if (settingsEnableCustomLinksSwitch.checked) {
         settingsCustomLinkCards.hidden = false
         settingsEnableCustomLinksAlertWrapper.innerHTML = ""
@@ -138,7 +138,7 @@ settingsEnableCustomLinksSwitch.addEventListener("change", () => {
 })
 
 settingsCustomLink1IconUploader.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     if (settingsCustomLink1IconUploader.classList.contains("disabled")) {
         console.error("Icon uploader clicked while being disabled, this should not be happening!")
         return
@@ -147,7 +147,7 @@ settingsCustomLink1IconUploader.addEventListener("click", () => {
 })
 
 settingsCustomLink2IconUploader.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     if (settingsCustomLink2IconUploader.classList.contains("disabled")) {
         console.error("Icon uploader clicked while being disabled, this should not be happening!")
         return
@@ -156,7 +156,7 @@ settingsCustomLink2IconUploader.addEventListener("click", () => {
 })
 
 settingsCustomLink3IconUploader.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     if (settingsCustomLink3IconUploader.classList.contains("disabled")) {
         console.error("Icon uploader clicked while being disabled, this should not be happening!")
         return
@@ -222,7 +222,7 @@ settingsCustomLink3IconUploaderReal.addEventListener("change", async () => {
 })
 
 settingsCustomLink1MonogramLink.addEventListener("click", async () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     try {
         const monogramLink = await createMonogram(getSignificantLetter(settingsCustomLink1URLInput.value))
         settingsCustomLink1IconUploader.querySelector("img").src = monogramLink
@@ -234,7 +234,7 @@ settingsCustomLink1MonogramLink.addEventListener("click", async () => {
 })
 
 settingsCustomLink2MonogramLink.addEventListener("click", async () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     try {
         const monogramLink = await createMonogram(getSignificantLetter(settingsCustomLink2URLInput.value))
         settingsCustomLink2IconUploader.querySelector("img").src = monogramLink
@@ -246,7 +246,7 @@ settingsCustomLink2MonogramLink.addEventListener("click", async () => {
 })
 
 settingsCustomLink3MonogramLink.addEventListener("click", async () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     try {
         const monogramLink = await createMonogram(getSignificantLetter(settingsCustomLink3URLInput.value))
         settingsCustomLink3IconUploader.querySelector("img").src = monogramLink
@@ -258,57 +258,57 @@ settingsCustomLink3MonogramLink.addEventListener("click", async () => {
 })
 
 settingsCustomLink1IconResetter.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     settingsCustomLink1IconUploader.querySelector("img").src = "./img/icons/globe2.svg"
 })
 
 settingsCustomLink2IconResetter.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     settingsCustomLink2IconUploader.querySelector("img").src = "./img/icons/globe2.svg"
 })
 
 settingsCustomLink3IconResetter.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     settingsCustomLink3IconUploader.querySelector("img").src = "./img/icons/globe2.svg"
 })
 
 settingsCustomLink1NameInput.addEventListener("input", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsCustomLink2NameInput.addEventListener("input", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsCustomLink3NameInput.addEventListener("input", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsCustomLink1URLInput.addEventListener("input", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     settingsCustomLink1URLInput.classList.remove("is-invalid")
 })
 
 settingsCustomLink2URLInput.addEventListener("input", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     settingsCustomLink2URLInput.classList.remove("is-invalid")
 })
 
 settingsCustomLink3URLInput.addEventListener("input", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     settingsCustomLink3URLInput.classList.remove("is-invalid")
 })
 
 settingsClockModeRadio12hour.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsClockModeRadioAmPm.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsClockModeRadio24hour.addEventListener("change", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
 })
 
 settingsSaveCloudButton.addEventListener("click", () => {
@@ -329,7 +329,7 @@ settingsLoadCloudButton.addEventListener("click", () => {
 })
 
 settingsSaveButton.addEventListener("click", () => {
-    handleBeforeUnload()
+    enableBeforeUnload()
     saveSettings()
 })
 
@@ -465,7 +465,7 @@ async function loadCloudSettings() {
                 settingsClockModeRadio24hour.checked = true
                 break
         }
-        handleBeforeUnload()
+        enableBeforeUnload()
         settingsSaveCloudAlertWrapper.innerHTML = `<div class="alert theme-success" role="alert"><div><i class="bi bi-check-lg" aria-hidden="true"></i> <span><strong>Loaded from the cloud!</strong> Please inspect your loaded settings before saving them locally. You can press the <i class="bi bi-floppy" aria-hidden="true"></i> Save button below this message to do that.</span></div><button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button></div>`
         settingsLoadingOverlayContent.hidden = true
         settingsContent.hidden = false
@@ -757,6 +757,7 @@ async function saveSettings() {
         settingsClockModeRadioAmPm.disabled = true
         settingsClockModeRadio24hour.disabled = true
         settingsSaveButton.disabled = true
+        const settingsSaveButtonOriginalHTML = settingsSaveButton.innerHTML
         settingsSaveButton.innerHTML = "<span class=\"spinner-border spinner-border-sm\" aria-hidden=\"true\"></span> <span role=\"status\">Saving...</span>"
         if (settingsCustomLink1Switch.checked === true) {
             let iconURL = "./icons/globe2.svg"
@@ -860,25 +861,54 @@ async function saveSettings() {
         if (settingsClockModeRadio24hour.checked === true) {
             await chrome.storage.local.set({ settings_clockModeSelection: "24hour" })
         }
-        aboutToReload = true
-        //chrome.runtime.reload()
+        settingsEnableSplitLayoutSwitch.disabled = false
+        settingsNewBellScheduleButtonSwitch.disabled = false
+        settingsHideSchoolCalendarSwitch.disabled = false
+        settingsHideClubHubSwitch.disabled = false
+        settingsEnableCustomLinksSwitch.disabled = false
+        settingsCustomLink1Switch.disabled = false
+        settingsCustomLink2Switch.disabled = false
+        settingsCustomLink3Switch.disabled = false
+        enableCustomLink1CardContent()
+        enableCustomLink2CardContent()
+        enableCustomLink3CardContent()
+        settingsClockModeRadio12hour.disabled = false
+        settingsClockModeRadioAmPm.disabled = false
+        settingsClockModeRadio24hour.disabled = false
+        settingsSaveButton.innerHTML = settingsSaveButtonOriginalHTML
+        settingsSaveButton.disabled = false
+        disableBeforeUnload()
+        alert("Your changes have been saved successfully. However, you will need to reload any existing New Tabs to see them.")
     } catch (error) {
         console.error(error)
         alert(`Oops, something went wrong while saving settings. This is not supposed to be happening! If you can reproduce this issue, report it here: https://github.com/spp-programming/SPPrep-New-Tab-Next/issues\n\n${error}`)
     }
 }
 
-function handleBeforeUnload() {
+function enableBeforeUnload() {
     if (changesWereMade === false) {
         changesWereMade = true
         settingsUnsavedChangesIndicator.hidden = false
-        window.addEventListener("beforeunload", (event) => {
-            if (aboutToReload === true) {
-                return
-            }
-            event.preventDefault()
-        })
+        window.addEventListener("beforeunload", beforeUnloadHandler)
     }
+}
+
+function disableBeforeUnload() {
+    if (changesWereMade === true) {
+        window.removeEventListener("beforeunload", beforeUnloadHandler)
+        changesWereMade = false
+        settingsUnsavedChangesIndicator.hidden = true
+    }
+}
+
+/**
+ * @param {BeforeUnloadEvent} event 
+ */
+function beforeUnloadHandler(event) {
+    if (aboutToReload === true) {
+        return
+    }
+    event.preventDefault()
 }
 
 async function loadStuff() {
