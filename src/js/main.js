@@ -79,9 +79,9 @@ async function loadLetterDay() {
             case "🤷‍♂️":
                 // "US/Eastern" and "EST5EDT" are linked to "America/New_York" so we have to check for them too. This may not be necessary, but I don't care. https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
                 if (currentTimeZone == "America/New_York" || currentTimeZone == "US/Eastern" || currentTimeZone == "EST5EDT") {
-                    setPopoverText(letterDayElement, `No letter day found for today.<div class="form-text">Last updated on ${Temporal.Now.plainDateTimeISO().toLocaleString("en-US")}. <a href="#" class="refresh-link">Refresh the page</a> to check again.</div>`)
+                    setPopoverText(letterDayElement, `No letter day found for today.<br><small class="form-text fs-xs">Last updated on ${Temporal.Now.plainDateTimeISO().toLocaleString("en-US")}. <a href="#" class="refresh-link">Refresh the page</a> to check again.</small>`)
                 } else {
-                    setPopoverText(letterDayElement, `<div class="form-text">⚠️ This letter day is based on Prep's time zone, which doesn't match yours (${currentTimeZone}). <a href="https://github.com/spp-programming/SPPrep-New-Tab-Next/wiki/Handling-time-zone-issues">Learn more</a></div>No letter day found for today.<div class="form-text">Last updated on ${Temporal.Now.plainDateTimeISO().toLocaleString("en-US")} in your local time zone. <a href="#" class="refresh-link">Refresh the page</a> to check again.</div>`)
+                    setPopoverText(letterDayElement, `<small class="form-text fs-xs">⚠️ This letter day is based on Prep's time zone, which doesn't match yours (${currentTimeZone}). <a href="https://github.com/spp-programming/SPPrep-New-Tab-Next/wiki/Handling-time-zone-issues">Learn more</a></small><br>No letter day found for today.<small class="form-text fs-xs">Last updated on ${Temporal.Now.plainDateTimeISO().toLocaleString("en-US")} in your local time zone. <a href="#" class="refresh-link">Refresh the page</a> to check again.</small>`)
                     letterDay = `⚠️ ${letterDay}`
                 }
                 break
@@ -93,7 +93,7 @@ async function loadLetterDay() {
                 if (currentTimeZone == "America/New_York" || currentTimeZone == "US/Eastern" || currentTimeZone == "EST5EDT") {
                     setPopoverText(letterDayElement, `<span>The current letter day is ${letterDay}-DAY.</span><br><small class="form-text text-xs">Last updated on ${Temporal.Now.plainDateTimeISO().toLocaleString("en-US")}. <a href="#" class="refresh-link">Refresh the page</a> to check again.</small>`)
                 } else {
-                    setPopoverText(letterDayElement, `<small class="form-text">⚠️ This letter day is based on Prep's time zone, which doesn't match yours (${currentTimeZone}). <a href="https://github.com/spp-programming/SPPrep-New-Tab-Next/wiki/Handling-time-zone-issues">Learn more</a></small><br><span class="text-md">The current letter day is ${letterDay}-DAY.</span><br><small class="form-text">Last updated on ${Temporal.Now.plainDateTimeISO().toLocaleString("en-US")} in your local time zone. <a href="#" class="refresh-link">Refresh the page</a> to check again.</small>`)
+                    setPopoverText(letterDayElement, `<small class="form-text fs-xs">⚠️ This letter day is based on Prep's time zone, which doesn't match yours (${currentTimeZone}). <a href="https://github.com/spp-programming/SPPrep-New-Tab-Next/wiki/Handling-time-zone-issues">Learn more</a></small><br><span class="text-md">The current letter day is ${letterDay}-DAY.</span><br><small class="form-text fs-xs">Last updated on ${Temporal.Now.plainDateTimeISO().toLocaleString("en-US")} in your local time zone. <a href="#" class="refresh-link">Refresh the page</a> to check again.</small>`)
                     letterDay = `⚠️ ${letterDay}`
                 }
             letterDay = `${letterDay}-DAY`
@@ -104,11 +104,11 @@ async function loadLetterDay() {
         console.log(error)
         letterDayElement.innerHTML = "🤯"
         if (navigator.onLine === false) {
-            setPopoverText(letterDayElement, "No internet connection!<br>Hit refresh to try again.")
-            errorToastContent.innerHTML = "🤯 Couldn't query School Calendar.<div class=\"form-text\">Check your internet connection. To try querying it again, <a href=\"#\" class=\"refresh-link\">refresh the page</a>.</div>"
+            setPopoverText(letterDayElement, "No internet connection!<br><small class=\"form-text fs-xs\">Hit refresh to try again.</small>")
+            errorToastContent.innerHTML = "🤯 Couldn't query School Calendar.<br><small class=\"form-text fs-xs\">Check your internet connection. To try querying it again, <a href=\"#\" class=\"refresh-link\">refresh the page</a>.</small>"
         } else {
-            setPopoverText(letterDayElement, "Woah! Something went wrong.<br>Hit refresh to try again.")
-            errorToastContent.innerHTML = "🤯 Couldn't query School Calendar.<div class=\"form-text\">To try querying it again, <a href=\"#\" class=\"refresh-link\">refresh the page</a>.</div>"
+            setPopoverText(letterDayElement, "Woah! Something went wrong.<br><small class=\"form-text fs-xs\">Hit refresh to try again.</small>")
+            errorToastContent.innerHTML = "🤯 Couldn't query School Calendar.<br><small class=\"form-text fs-xs\">To try querying it again, <a href=\"#\" class=\"refresh-link\">refresh the page</a>.</small>"
         }
         bootstrap.Toast.getOrCreateInstance(errorToast).show()
     }
@@ -120,7 +120,7 @@ function checkLetterDayChange() {
         console.log(`start date: ${dateString}`)
         console.log(`current date: ${getCurrentDateString()}`)
         letterDayElement.innerHTML = "⚠️"
-        setPopoverText(letterDayElement, "Date changed!<br><span class=\"form-text\">To load the letter day, <a href=\"#\" class=\"refresh-link\">refresh the page</a>.</span>")
+        setPopoverText(letterDayElement, "Date changed!<br><small class=\"form-text fs-xs\">To load the letter day, <a href=\"#\" class=\"refresh-link\">refresh the page</a>.</small>")
         clearInterval(checkLetterDayChangeInterval)
     }
 }
