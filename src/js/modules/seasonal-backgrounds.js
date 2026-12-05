@@ -25,8 +25,8 @@ export function getSeasonalBackground() {
     }
     // April Fools functionality
     if (month === 4 && day === 1) {
-        console.log("rainbow mode activated")
-        imageUrl = backgroundList.rainbow.file
+        console.log("source engine mode activated")
+        imageUrl = backgroundList.missingTexture.file
     }
     return imageUrl
 }
