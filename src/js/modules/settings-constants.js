@@ -45,4 +45,6 @@ export const settingsClockModeRadio24hour = document.getElementById("clock-mode-
 export const settingsSaveCloudButton = document.getElementById("save-cloud-button")
 export const settingsLoadCloudButton = document.getElementById("load-cloud-button")
 export const settingsSaveCloudAlertWrapper = document.getElementById("save-cloud-alert-wrapper")
+export const settingsBottomNavbar = document.getElementById("bottom-navbar")
+export const settingsCancelSaveButton = document.getElementById("cancel-save-button")
 export const settingsSaveButton = document.getElementById("save-button")

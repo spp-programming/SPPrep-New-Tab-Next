@@ -2,7 +2,7 @@
 import { handleFakeLinks } from "./modules/fake-links.js"
 import { runCloudMigrations, runMigrations } from "./modules/migrations.js"
 import { createMonogram, getSignificantLetter } from "./modules/monogram.js"
-import { settingsClockModeRadio12hour, settingsClockModeRadio24hour, settingsClockModeRadioAmPm, settingsContent, settingsCustomLink1Card, settingsCustomLink1IconResetter, settingsCustomLink1IconUploader, settingsCustomLink1IconUploaderAlertWrapper, settingsCustomLink1IconUploaderReal, settingsCustomLink1MonogramLink, settingsCustomLink1NameInput, settingsCustomLink1Switch, settingsCustomLink1URLInput, settingsCustomLink1URLInputAlertWrapper, settingsCustomLink2Card, settingsCustomLink2IconResetter, settingsCustomLink2IconUploader, settingsCustomLink2IconUploaderAlertWrapper, settingsCustomLink2IconUploaderReal, settingsCustomLink2MonogramLink, settingsCustomLink2NameInput, settingsCustomLink2Switch, settingsCustomLink2URLInput, settingsCustomLink2URLInputAlertWrapper, settingsCustomLink3Card, settingsCustomLink3IconResetter, settingsCustomLink3IconUploader, settingsCustomLink3IconUploaderAlertWrapper, settingsCustomLink3IconUploaderReal, settingsCustomLink3MonogramLink, settingsCustomLink3NameInput, settingsCustomLink3Switch, settingsCustomLink3URLInput, settingsCustomLink3URLInputAlertWrapper, settingsCustomLinkCards, settingsEnableCustomLinksAlertWrapper, settingsEnableCustomLinksSwitch, settingsEnableSplitLayoutSwitch, settingsHideClubHubSwitch, settingsHideSchoolCalendarSwitch, settingsLoadCloudButton, settingsLoadingOverlayContent, settingsNewBellScheduleButtonSwitch, settingsSaveButton, settingsSaveCloudAlertWrapper, settingsSaveCloudButton, settingsUnsavedChangesIndicator } from "./modules/settings-constants.js"
+import { settingsBottomNavbar, settingsClockModeRadio12hour, settingsClockModeRadio24hour, settingsClockModeRadioAmPm, settingsContent, settingsCustomLink1Card, settingsCustomLink1IconResetter, settingsCustomLink1IconUploader, settingsCustomLink1IconUploaderAlertWrapper, settingsCustomLink1IconUploaderReal, settingsCustomLink1MonogramLink, settingsCustomLink1NameInput, settingsCustomLink1Switch, settingsCustomLink1URLInput, settingsCustomLink1URLInputAlertWrapper, settingsCustomLink2Card, settingsCustomLink2IconResetter, settingsCustomLink2IconUploader, settingsCustomLink2IconUploaderAlertWrapper, settingsCustomLink2IconUploaderReal, settingsCustomLink2MonogramLink, settingsCustomLink2NameInput, settingsCustomLink2Switch, settingsCustomLink2URLInput, settingsCustomLink2URLInputAlertWrapper, settingsCustomLink3Card, settingsCustomLink3IconResetter, settingsCustomLink3IconUploader, settingsCustomLink3IconUploaderAlertWrapper, settingsCustomLink3IconUploaderReal, settingsCustomLink3MonogramLink, settingsCustomLink3NameInput, settingsCustomLink3Switch, settingsCustomLink3URLInput, settingsCustomLink3URLInputAlertWrapper, settingsCustomLinkCards, settingsEnableCustomLinksAlertWrapper, settingsEnableCustomLinksSwitch, settingsEnableSplitLayoutSwitch, settingsHideClubHubSwitch, settingsHideSchoolCalendarSwitch, settingsLoadCloudButton, settingsLoadingOverlayContent, settingsNewBellScheduleButtonSwitch, settingsSaveButton, settingsSaveCloudAlertWrapper, settingsSaveCloudButton, settingsUnsavedChangesIndicator } from "./modules/settings-constants.js"
 import * as bootstrap from "./thirdparty/bootstrap.bundle.min.js"
 
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
@@ -86,6 +86,9 @@ function disableCustomLink3CardContent() {
     settingsCustomLink3URLInput.classList.remove("is-invalid")
     settingsCustomLink3URLInputAlertWrapper.innerHTML = ""
 }
+
+const eventChannel = new BroadcastChannel("internal-event")
+
 settingsEnableSplitLayoutSwitch.addEventListener("change", () => {
     enableBeforeUnload()
 })
@@ -878,7 +881,7 @@ async function saveSettings() {
         settingsSaveButton.innerHTML = settingsSaveButtonOriginalHTML
         settingsSaveButton.disabled = false
         disableBeforeUnload()
-        alert("Your changes have been saved successfully. However, you will need to reload any existing New Tabs to see them.")
+        eventChannel.postMessage("settings-changed")
     } catch (error) {
         console.error(error)
         alert(`Oops, something went wrong while saving settings. This is not supposed to be happening! If you can reproduce this issue, report it here: https://github.com/spp-programming/SPPrep-New-Tab-Next/issues\n\n${error}`)
@@ -889,12 +892,14 @@ function enableBeforeUnload() {
     if (changesWereMade === false) {
         changesWereMade = true
         settingsUnsavedChangesIndicator.hidden = false
+        settingsBottomNavbar.classList.add("is-open")
         window.addEventListener("beforeunload", beforeUnloadHandler)
     }
 }
 
 function disableBeforeUnload() {
     if (changesWereMade === true) {
+        settingsBottomNavbar.classList.remove("is-open")
         window.removeEventListener("beforeunload", beforeUnloadHandler)
         changesWereMade = false
         settingsUnsavedChangesIndicator.hidden = true

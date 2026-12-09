@@ -14,7 +14,7 @@
     width: 95vw;
     flex-wrap: wrap;
     opacity: 0;
-    transition: opacity 0.1s ease-in;
+    transition: opacity 0.1s ease-out;
 }
 
 #button-container.fade-in {

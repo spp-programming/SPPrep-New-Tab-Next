@@ -1,5 +1,5 @@
 "use strict"
-import { secretSettingsContent, secretSettingsCustomBackgroundAlertWrapper, secretSettingsCustomBackgroundSection, secretSettingsCustomBackgroundUploader, secretSettingsDisabledContent, secretSettingsDisableSwitch, secretSettingsGradientDisableSwitch, secretSettingsLoadCloudButton, secretSettingsLoadingOverlayContent, secretSettingsSaveButton, secretSettingsSaveCloudAlertWrapper, secretSettingsSaveCloudButton, secretSettingsUnsavedChangesIndicator, secretSettingsVideoBackgroundPreview, secretSettingsWhenEnabled } from "./modules/secret-settings-constants.js"
+import { secretSettingsBottomNavbar, secretSettingsCancelSaveButton, secretSettingsContent, secretSettingsCustomBackgroundAlertWrapper, secretSettingsCustomBackgroundSection, secretSettingsCustomBackgroundUploader, secretSettingsDisabledContent, secretSettingsDisableSwitch, secretSettingsGradientDisableSwitch, secretSettingsLoadCloudButton, secretSettingsLoadingOverlayContent, secretSettingsSaveButton, secretSettingsSaveCloudAlertWrapper, secretSettingsSaveCloudButton, secretSettingsUnsavedChangesIndicator, secretSettingsVideoBackgroundPreview, secretSettingsWhenEnabled } from "./modules/secret-settings-constants.js"
 import { handleFakeLinks } from "./modules/fake-links.js"
 import { runCloudMigrations, runMigrations } from "./modules/migrations.js"
 import { getSeasonalBackground } from "./modules/seasonal-backgrounds.js"
@@ -16,6 +16,8 @@ let aboutToReload = false
 
 let storedCustomBackground
 let uploadedCustomBackground
+
+const eventChannel = new BroadcastChannel("internal-event")
 
 secretSettingsDisableSwitch.addEventListener("change", () => {
     enableBeforeUnload()
@@ -277,6 +279,7 @@ async function saveSecretSettings() {
         secretSettingsCustomBackgroundUploader.disabled = true
         secretSettingsGradientSelection.disabled = true
         secretSettingsGradientDisableSwitch.disabled = true
+        secretSettingsCancelSaveButton.disabled = true
         secretSettingsSaveButton.disabled = true
         const secretSettingsSaveButtonOriginalHTML = secretSettingsSaveButton.innerHTML
         secretSettingsSaveButton.innerHTML = "<span class=\"spinner-border spinner-border-sm\" aria-hidden=\"true\"></span> <span role=\"status\">Saving...</span>"
@@ -291,6 +294,7 @@ async function saveSecretSettings() {
                 "secretSettingsVisible",
             ])
         } else {
+            await chrome.storage.local.set({ secretSettingsVisible: true })
             if (uploadedCustomBackground === undefined && storedCustomBackground === undefined) {
                 await chrome.storage.local.remove([
                     "secretSettings_customBackground",
@@ -320,10 +324,11 @@ async function saveSecretSettings() {
         secretSettingsGradientSelection.disabled = false
         secretSettingsGradientDisableSwitch.disabled = false
         handleGradientColorDisablement()
+        secretSettingsCancelSaveButton.disabled = false
         secretSettingsSaveButton.innerHTML = secretSettingsSaveButtonOriginalHTML
         secretSettingsSaveButton.disabled = false
         disableBeforeUnload()
-        alert("Your changes have been saved successfully. However, you will need to reload any existing New Tabs to see them.")
+        eventChannel.postMessage("settings-changed")
     } catch (error) {
         console.error(error)
         alert(`Oops, something went wrong while saving secret settings. This is not supposed to be happening! If you can reproduce this issue, report it here: https://github.com/spp-programming/SPPrep-New-Tab-Next/issues\n\n${error}`)
@@ -410,12 +415,14 @@ function enableBeforeUnload() {
     if (changesWereMade === false) {
         changesWereMade = true
         secretSettingsUnsavedChangesIndicator.hidden = false
+        secretSettingsBottomNavbar.classList.add("is-open")
         window.addEventListener("beforeunload", beforeUnloadHandler)
     }
 }
 
 function disableBeforeUnload() {
     if (changesWereMade === true) {
+        secretSettingsBottomNavbar.classList.remove("is-open")
         window.removeEventListener("beforeunload", beforeUnloadHandler)
         changesWereMade = false
         secretSettingsUnsavedChangesIndicator.hidden = true

@@ -17,7 +17,7 @@ export function setPopoverText(triggerElement, content) {
 import { getTodaysEvents, dateString, getCurrentDateString } from "./modules/calendar-api.js"
 import { getLetterDay } from "./modules/letter-day-extractor.js"
 import { updateTime12hour, updateTime24hour, updateTimeAmPm } from "./modules/clock-manager.js"
-import { letterDayElement, sealElement, errorToast, currentTimeZone, errorToastContent, powerSchoolButton, powerSchoolTeacherURL, powerSchoolStudentURL, validFonts, schoolCalendarButton, customLinkTemplate, buttonContainer, previewLayoutToastSelected, previewLayoutToast, clubHubButton, clockElement, contentElement, backgroundElement, backgroundOverlay, videoBackgroundToggleButton, bellScheduleOldButtonTourTarget, bellScheduleButtonTourTarget, performanceCountersButton, bellScheduleButtonOuter, bellScheduleDialogSwitchButton, bellScheduleNonImageDialogSwitchButton, backgroundList, holidayToast, holidayToastMessage } from "./modules/global-constants.js"
+import { letterDayElement, sealElement, errorToast, currentTimeZone, errorToastContent, powerSchoolButton, powerSchoolTeacherURL, powerSchoolStudentURL, validFonts, schoolCalendarButton, customLinkTemplate, buttonContainer, previewLayoutToastSelected, previewLayoutToast, clubHubButton, clockElement, contentElement, backgroundElement, backgroundOverlay, videoBackgroundToggleButton, bellScheduleOldButtonTourTarget, bellScheduleButtonTourTarget, performanceCountersButton, bellScheduleButtonOuter, bellScheduleDialogSwitchButton, bellScheduleNonImageDialogSwitchButton, backgroundList, holidayToast, holidayToastMessage, refreshToast } from "./modules/global-constants.js"
 import { openPasscodeDialog } from "./modules/passcode-dialog.js"
 import { handleFakeLinks } from "./modules/fake-links.js"
 import { runMigrations } from "./modules/migrations.js"
@@ -69,6 +69,8 @@ const performanceCounters = {
      */
     loadBellScheduleSettings: null
 }
+
+const eventChannel = new BroadcastChannel("internal-event")
 
 async function loadLetterDay() {
     try {
@@ -505,6 +507,12 @@ performanceCountersButton.addEventListener("click", (event) => {
 sealElement.addEventListener("dblclick", () => {
     console.log("open passcode modal")
     openPasscodeDialog()
+})
+
+eventChannel.addEventListener("message", (event) => {
+    if (event.data === "settings-changed") {
+        bootstrap.Toast.getOrCreateInstance(refreshToast).show()
+    }
 })
 
 loadStuff()

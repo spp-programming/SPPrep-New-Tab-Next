@@ -1,5 +1,6 @@
 html {
     scroll-padding-top: 65px;
+    padding-bottom: 65px;
 }
 
 .content {
@@ -15,4 +16,24 @@ html {
     width: 45px;
     height: 45px;
     object-fit: contain;
+}
+
+#bottom-navbar {
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.2s var(--bs-transition-timing-overlay), visibility 0.2s;
+}
+
+#bottom-navbar.is-open {
+    transform: translateY(0);
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bottom-navbar {
+        transition: none;
+    }
+    #bottom-navbar.is-open {
+        transition: none;
+    }
 }

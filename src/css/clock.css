@@ -2,7 +2,11 @@
     font-weight: bold;
     font-variant: tabular-nums;
     opacity: 0;
-    transition: opacity 0.1s ease-in;
+    transition: opacity 0.1s ease-out;
+}
+
+#clock.shadowed {
+    text-shadow: 2px 2px 10px black;
 }
 
 #clock.fade-in {
@@ -13,7 +17,11 @@
     font-weight: bold;
     cursor: pointer;
     opacity: 0;
-    transition: opacity 0.1s ease-in;
+    transition: opacity 0.1s ease-out;
+}
+
+#letter-day.shadowed {
+    text-shadow: 2px 2px 10px black;
 }
 
 #letter-day.fade-in {
