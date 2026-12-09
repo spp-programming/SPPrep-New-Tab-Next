@@ -154,7 +154,7 @@
     border: 0;
 }
 
-.font-comic-relief > span::after {
+.font-comic-relief span:has(.font-preview-inner)::after {
     content: "For legal reasons I can't include the real Comic Sans font"
 }
 
@@ -185,7 +185,7 @@
     border: 0;
 }
 
-.font-inter > span::after {
+.font-inter span:has(.font-preview-inner)::after {
     content: "✨ This is an AI approved font ✨"
 }
 
@@ -256,7 +256,7 @@
     border: 0;
 }
 
-.font-space-grotesk > span::after {
+.font-space-grotesk span:has(.font-preview-inner)::after {
     content: "✨ This is an AI approved font ✨"
 }
 
@@ -277,6 +277,6 @@
     border: 0;
 }
 
-.font-ubuntu > span::after {
+.font-ubuntu span:has(.font-preview-inner)::after {
     content: "I hate snap packages"
 }
